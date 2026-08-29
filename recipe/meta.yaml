@@ -9,7 +9,7 @@ source:
   sha256: 1055241852f2b02068af4a625a5d32c087db193c12251928af2562ecd2239f18
 
 build:
-  number: 0
+  number: 1
 
 requirements:
   build:
@@ -18,7 +18,7 @@ requirements:
     - cython                                 # [build_platform != target_platform]
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
-    - pkg-config
+    - pkg-config  # [target_platform != "win-arm64"]
   host:
     - libxml2-devel
     - python
